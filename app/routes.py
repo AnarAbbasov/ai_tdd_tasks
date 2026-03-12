@@ -1,11 +1,17 @@
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
 from app.main import task_service  # ← import the shared instance
 
 router = APIRouter()
 
+class TaskCreate(BaseModel):
+    title: str
+
+
 @router.post("/tasks", status_code=201)
-def create_task(payload: dict):
-    return task_service.create_task(payload["title"])
+def create_task(task: TaskCreate):
+    return task_service.create_task(task.title)
+
 
 @router.get("/tasks")
 def list_tasks():
