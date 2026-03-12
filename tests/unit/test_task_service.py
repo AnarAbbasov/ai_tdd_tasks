@@ -1,4 +1,13 @@
 from app.domain.service import TaskService
+from app.main import task_service
+from fastapi.testclient import TestClient
+from app.main import app
+
+def setup_function():
+    task_service._tasks = []
+
+
+
 
 def test_list_tasks_returns_all_created_tasks():
     service = TaskService()
@@ -28,8 +37,7 @@ def test_delete_task_removes_task():
 
     assert len(service.list_tasks()) == 0
 
-from fastapi.testclient import TestClient
-from app.main import app
+
 
 client = TestClient(app)
 
